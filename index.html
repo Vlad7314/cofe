@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПОЧЕМУ БЫ НЕТ? | Кофейня</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="logo">ПОЧЕМУ БЫ НЕТ?</div>
+        <nav class="nav">
+            <a href="#" class="active">Главная</a>
+            <a href="#menu">Меню</a>
+            <a href="#booking">Бронирование</a>
+            <a href="#news">Новости</a>
+            <a href="admin.html" class="admin-link">Админ</a>
+            <div class="cart">
+                Корзина (<span id="cart-count">0</span>)
+            </div>
+        </nav>
+    </header>
+
+    <!-- Главная страница -->
+    <section class="hero">
+        <h1>ПОЧЕМУ БЫ НЕТ?</h1>
+        <img src="https://via.placeholder.com/1200x400/8B4513/FFFFFF?text=Фото+кофейни" 
+             alt="Кофейня" class="coffee-image">
+        
+        <div class="buttons">
+            <button class="btn" onclick="goToMenu()">ВЫБРАТЬ КОФЕ</button>
+            <button class="btn" onclick="randomCoffee()">СЛУЧАЙНЫЙ КОФЕ</button>
+        </div>
+        
+        <p class="hours">
+            Часы работы: Пн-Пт 9:00-21:00, Сб-Вс 9:00-20:00
+        </p>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu" class="menu">
+        <h2>МЕНЮ</h2>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showCategory('classic')">КЛАССИКА</button>
+            <button class="tab" onclick="showCategory('seasonal')">СЕЗОННОЕ</button>
+            <button class="tab" onclick="showCategory('desserts')">ДЕСЕРТЫ</button>
+        </div>
+        
+        <div class="products" id="products">
+            <!-- Продукты загружаются через JS -->
+        </div>
+        
+        <div class="cart-summary">
+            <p>Корзина (<span id="cart-items">0</span>)</p>
+            <p>Итого: <span id="cart-total">0</span> ₽</p>
+            <button class="btn" onclick="showOrder()">ПЕРЕЙТИ К ЗАКАЗУ →</button>
+        </div>
+    </section>
+
+    <!-- Бронирование -->
+    <section id="booking" class="booking">
+        <h2>ЗАБРОНИРОВАТЬ СТОЛ</h2>
+        
+        <form id="booking-form">
+            <div class="form-group">
+                <label>Дата:</label>
+                <input type="date" id="date" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Время:</label>
+                <select id="time" required>
+                    <option value="">Выберите время</option>
+                    <option>12:00</option>
+                    <option>13:00</option>
+                    <option>14:00</option>
+                    <option>15:00</option>
+                    <option>16:00</option>
+                    <option>17:00</option>
+                    <option>18:00</option>
+                    <option>19:00</option>
+                    <option>20:00</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Гостей:</label>
+                <select id="guests" required>
+                    <option>1</option>
+                    <option selected>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Ваше имя:</label>
+                <input type="text" id="name" placeholder="Иван Иванов" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Телефон:</label>
+                <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+            
+            <button type="submit" class="btn">ЗАБРОНИРОВАТЬ</button>
+            <p class="note">* Бронь действительна 15 минут</p>
+        </form>
+    </section>
+
+    <!-- Новости -->
+    <section id="news" class="news">
+        <h2>НОВОСТИ</h2>
+        
+        <div class="news-item">
+            <div class="news-date">10 дек</div>
+            <h3>НОВОГОДНИЙ СЕЗОН</h3>
+            <p>С 15 декабря пробуйте наш "Мандариновый раф"!</p>
+            <a href="#">Подробнее →</a>
+        </div>
+        
+        <div class="news-item">
+            <div class="news-date">5 дек</div>
+            <h3>МАСТЕР-КЛАСС</h3>
+            <p>Учимся готовить идеальный капучино. 20 декабря в 19:00</p>
+            <a href="#">Записаться →</a>
+        </div>
+        
+        <div class="news-item">
+            <div class="news-date">1 дек</div>
+            <h3>НОВЫЕ ДЕСЕРТЫ</h3>
+            <p>В меню появились 3 новых авторских десерта</p>
+            <a href="#">Посмотреть →</a>
+        </div>
+    </section>
+
+    <!-- Форма заказа (модальное окно) -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <h2>ВАШ ЗАКАЗ</h2>
+            
+            <div id="order-items">
+                <!-- Товары из корзины -->
+            </div>
+            
+            <p class="total">Итого: <span id="order-total">0</span> ₽</p>
+            
+            <form id="order-form">
+                <input type="text" id="order-name" placeholder="Ваше имя" required>
+                <input type="tel" id="order-phone" placeholder="Телефон" required>
+                
+                <select id="pickup-time" required>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                    <option value="18:00">18:00</option>
+                    <option value="19:00">19:00</option>
+                </select>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+                    <button type="button" class="btn" onclick="clearCart()">ОЧИСТИТЬ КОРЗИНУ</button>
+                </div>
+            </form>
+            
+            <button class="close" onclick="closeModal()">✕</button>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p><strong>Адрес:</strong> ул. Кофейная, 19</p>
+            <p><strong>Телефон:</strong> +7 (699) 123-45-67</p>
+            <p>Instagram | VK | Telegram</p>
+            <p class="copyright">© 2024 Кофейня "ПОЧЕМУ БЫ НЕТ?"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
